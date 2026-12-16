@@ -1,0 +1,43 @@
+name: HAP - Public map data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: hap-worlddata
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch or initialize worlddata branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/hap-worlddata"
+          if git ls-remote --exit-code --heads origin worlddata; then
+            git fetch --no-tags origin refs/heads/worlddata:refs/remotes/origin/worlddata
+            git worktree add --detach "$dest" refs/remotes/origin/worlddata
+          else
+            git worktree add --detach "$dest" HEAD
+            git -C "$dest" switch --orphan hap-worlddata-publish
+          fi
+      - name: Collect and publish public snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/hap-worlddata"
+          result=0
+          python3 scripts/sync_worlddata.py "$dest" || result=$?
+          git -C "$dest" config user.name 'github-actions[bot]'
+          git -C "$dest" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C "$dest" add --all
+          if ! git -C "$dest" diff --cached --quiet; then
+            git -C "$dest" commit -m 'Update public Tribal Wars map snapshots'
+            git -C "$dest" push origin HEAD:refs/heads/worlddata
+          fi
+          exit "$result"
