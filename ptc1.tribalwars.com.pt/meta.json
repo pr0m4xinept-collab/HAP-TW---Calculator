@@ -1,40 +1,40 @@
 {
-  "collectedAtMs": 1797508118191,
+  "collectedAtMs": 1797530158475,
   "files": {
     "ally": {
-      "bytes": 2164,
-      "sha256": "7b39f66ed515aa1612eb027af1ccf11de29816fd805e382174b6e0f2cc5ee917",
-      "sourceModifiedMs": 1797505513000
+      "bytes": 2250,
+      "sha256": "753ff852ae7912419ee4f4a60261dc173fe946fe546c09c459055eafd1fbbcd2",
+      "sourceModifiedMs": 1797527113000
     },
     "conquer": {
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sourceModifiedMs": 1797504766000
+      "sourceModifiedMs": 1797527113000
     },
     "kill_att": {
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sourceModifiedMs": 1797504766000
+      "sourceModifiedMs": 1797529966000
     },
     "kill_def": {
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sourceModifiedMs": 1797505513000
+      "sourceModifiedMs": 1797527113000
     },
     "kill_sup": {
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sourceModifiedMs": 1797504766000
+      "sourceModifiedMs": 1797527113000
     },
     "player": {
-      "bytes": 36224,
-      "sha256": "e9cbaad2935f4e53044aa1e85d85d2de6654a34700e978478f68dd4bb0377fc0",
-      "sourceModifiedMs": 1797504766000
+      "bytes": 37120,
+      "sha256": "931db67b36791afd26176ccf1247799ce0ce717128f94a3ec50f464c9d1aa4f3",
+      "sourceModifiedMs": 1797529966000
     },
     "village": {
-      "bytes": 327892,
-      "sha256": "a02df1a76f62f140e0792e780906918f6d8493778d3f83c0e700d436edf0d923",
-      "sourceModifiedMs": 1797504766000
+      "bytes": 336749,
+      "sha256": "2580be2c3bf4e037e9ebf9c64c93084cffd8b8af28263de1ed09d7254fbac0d5",
+      "sourceModifiedMs": 1797529966000
     }
   },
   "optionalMissing": [],
