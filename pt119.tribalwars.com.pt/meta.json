@@ -1,0 +1,43 @@
+{
+  "collectedAtMs": 1797508116588,
+  "files": {
+    "ally": {
+      "bytes": 5072,
+      "sha256": "96118e79f47bf47caeffcd0593c39820522b004db2b57d592a827890fccfb2f2",
+      "sourceModifiedMs": 1797504714000
+    },
+    "conquer": {
+      "bytes": 76274,
+      "sha256": "ecd3e418367d1be48a6784031f30d432345a2c1fe8573ddfa9576a4c01c40f6b",
+      "sourceModifiedMs": 1797504714000
+    },
+    "kill_att": {
+      "bytes": 16410,
+      "sha256": "aef2c2232ccf6e2c8d99b974d809f34a1091d716ae71b8a663a1c766961aee05",
+      "sourceModifiedMs": 1797506447000
+    },
+    "kill_def": {
+      "bytes": 34303,
+      "sha256": "4fdc6d04aefe3673d0649b7b265c8286d89f88b7b7544e526705d391e2b37d1e",
+      "sourceModifiedMs": 1797506447000
+    },
+    "kill_sup": {
+      "bytes": 4107,
+      "sha256": "e88e9d2c8541746af7a0e8e9bc1bda7d590b06e533f522038f652f1ac99406fa",
+      "sourceModifiedMs": 1797504714000
+    },
+    "player": {
+      "bytes": 279505,
+      "sha256": "c8f1760cf8051bced4dc649579b4dbb90d5d65ca7e223cba364dce24419e04b3",
+      "sourceModifiedMs": 1797506446000
+    },
+    "village": {
+      "bytes": 2572755,
+      "sha256": "c51a42f686b2e78654002f520029e8a3ad1ebc5a5ff2a26685d63ebf17f38a13",
+      "sourceModifiedMs": 1797504714000
+    }
+  },
+  "optionalMissing": [],
+  "schema": 1,
+  "world": "pt119.tribalwars.com.pt"
+}
