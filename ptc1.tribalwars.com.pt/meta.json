@@ -1,40 +1,40 @@
 {
-  "collectedAtMs": 1797701939166,
+  "collectedAtMs": 1797715253946,
   "files": {
     "ally": {
-      "bytes": 2252,
-      "sha256": "9243154e6987b47bef700ddd492d92aa7122d2ffdeb8e2af16f52dab63fc3938",
-      "sourceModifiedMs": 1797699166000
+      "bytes": 2256,
+      "sha256": "46cd8bb3bfc314289d6508b513a014e7a3b2b870d70fffa072ad0a7f75e84377",
+      "sourceModifiedMs": 1797713566000
     },
     "conquer": {
-      "bytes": 52,
-      "sha256": "382b8e21ff231b6f91c79ae7e42d3774147fb84c53efe47d863378a171bffcd7",
-      "sourceModifiedMs": 1797699913000
+      "bytes": 77,
+      "sha256": "9f615faaace53c85ef89903a57edb7963c0bb51c919646d66041dc1df9ea1d61",
+      "sourceModifiedMs": 1797713566000
     },
     "kill_att": {
-      "bytes": 1390,
-      "sha256": "17e673e269d18c6f8e2bf715868c8cb1d65d21b1ab8856406f769fdd591e6ecf",
-      "sourceModifiedMs": 1797699913000
+      "bytes": 1498,
+      "sha256": "8deb3d5635998d42cd4a54e9076c93c1b894f0a784cd4726f16dd7f03cbd38e5",
+      "sourceModifiedMs": 1797714314000
     },
     "kill_def": {
-      "bytes": 3103,
-      "sha256": "0e2ed3f1547d0b3706d75dedec4f86dca1070d507ffece82f74fec66aef91ee9",
-      "sourceModifiedMs": 1797699166000
+      "bytes": 3322,
+      "sha256": "c767212e99a989556c0dc18e044f3677145e2cf4d8bb2e6434b011c466bd3132",
+      "sourceModifiedMs": 1797713566000
     },
     "kill_sup": {
-      "bytes": 71,
-      "sha256": "37c262858fc99e8dc966dd2ee235cacf6071ffc56147da0a623bf53d8b8bd9fa",
-      "sourceModifiedMs": 1797699913000
+      "bytes": 179,
+      "sha256": "1c178f1339d412a693f71c0c615c17df832eb50e2bd5a561549924c36d94b5e9",
+      "sourceModifiedMs": 1797714314000
     },
     "player": {
-      "bytes": 39687,
-      "sha256": "537dbbf9f5c215ee9dab055a6adf009c59dcacbc088bbb0c5ff93184f546b5a9",
-      "sourceModifiedMs": 1797699913000
+      "bytes": 39869,
+      "sha256": "97f4d48418b2eeb1a4ac678c3d2d912ae65faa8cce5dc869c201e65873537f86",
+      "sourceModifiedMs": 1797714314000
     },
     "village": {
-      "bytes": 360021,
-      "sha256": "db15749ac5420d7f2bb264f28c352a37e6c8a0336086dc86a46287bfc8716eb7",
-      "sourceModifiedMs": 1797699913000
+      "bytes": 362065,
+      "sha256": "04ab08e94ebca04bc74532aab0ec6cb706decc36e93170e65391cc356eb469f4",
+      "sourceModifiedMs": 1797713566000
     }
   },
   "optionalMissing": [],
