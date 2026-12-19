@@ -1,40 +1,40 @@
 {
-  "collectedAtMs": 1797640272835,
+  "collectedAtMs": 1797660875805,
   "files": {
     "ally": {
-      "bytes": 2229,
-      "sha256": "3313c78f7827139512bedd36bb8879e9f0a20381cb66bcc0d9d6fb4c90002198",
-      "sourceModifiedMs": 1797637965000
+      "bytes": 2194,
+      "sha256": "c3f0fb6541a3b25d3e75bf5f1cc7a688b8e50b3fa8d8100201fdb4e908ac907b",
+      "sourceModifiedMs": 1797659565000
     },
     "conquer": {
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sourceModifiedMs": 1797638713000
+      "sourceModifiedMs": 1797660313000
     },
     "kill_att": {
-      "bytes": 840,
-      "sha256": "8b4b8ec0da6442edbaea8955f13455cfc69171bc0ea3ee58aa4e28339e20bfa1",
-      "sourceModifiedMs": 1797637965000
+      "bytes": 1027,
+      "sha256": "815717b6b978dfc97438e256bcdd091ccc08d794a9f4893cf6b3426075160d3e",
+      "sourceModifiedMs": 1797660313000
     },
     "kill_def": {
-      "bytes": 1744,
-      "sha256": "9dfc02d4020d336f231643399b355e711f9da5af69f54e1bbf082b4b81101059",
-      "sourceModifiedMs": 1797638713000
+      "bytes": 2223,
+      "sha256": "1719169f34a1bf97730bf02e93af8573ff6315a6ea6ec87821ad3e2b86ea907c",
+      "sourceModifiedMs": 1797659565000
     },
     "kill_sup": {
       "bytes": 15,
       "sha256": "4398c1d3ac650789a51116fe6c4c624906b15e14cda8d420312e9ea43566cb32",
-      "sourceModifiedMs": 1797638713000
+      "sourceModifiedMs": 1797660313000
     },
     "player": {
-      "bytes": 39076,
-      "sha256": "e35ef54ed806cb988517f68f76d215484cf822e55753ce3380675781649317b0",
-      "sourceModifiedMs": 1797638713000
+      "bytes": 39127,
+      "sha256": "b1c9084282308d75229a82d01e0f9d64e78f6fd9e47b89ef09ce184708249157",
+      "sourceModifiedMs": 1797660313000
     },
     "village": {
-      "bytes": 354372,
-      "sha256": "f0d1a14921bbe22b3ab1399053034fba1c7479fb77840b31fe60c079d83280b4",
-      "sourceModifiedMs": 1797637965000
+      "bytes": 354976,
+      "sha256": "11b5578754fa0c75ff7fb40b75312d1a61d994b57922d0f358b35e6cf90709ac",
+      "sourceModifiedMs": 1797659565000
     }
   },
   "optionalMissing": [],
