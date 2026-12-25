@@ -12,7 +12,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: python3 tests/check-html.py
+
+      - run: git fetch origin main:refs/remotes/origin/main
+      - run: python3 tests/release_gate.py
+      - run: python3 tests/release_gate.py --next
