@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "publishedVersion": "V2.00-A.107",
+  "publishedIndexBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
+  "backupBranch": "backup/pre-hap-cds-20261225",
+  "developmentBranch": "development/hap-cds",
+  "status": "infrastructure setup; application unchanged",
+  "next": "validate candidate A.112 against published A.107; verify map migration and browser behavior",
+  "releaseApprovalRequired": true
+}
