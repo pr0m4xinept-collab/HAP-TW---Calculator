@@ -1,40 +1,40 @@
 {
-  "collectedAtMs": 1798400941541,
+  "collectedAtMs": 1798415794946,
   "files": {
     "ally": {
-      "bytes": 2385,
-      "sha256": "1081d391e42de2a1718cee42898a0b9f44cbda4f39422ce69a96cf630f8f70e6",
-      "sourceModifiedMs": 1798397565000
+      "bytes": 2420,
+      "sha256": "744ea6bfb68071a2a605cbf1d7361877c9e254c9d46e442ae5e50e1d37a57158",
+      "sourceModifiedMs": 1798415565000
     },
     "conquer": {
-      "bytes": 9913,
-      "sha256": "2f9c4d1c4197071e3913b89e19c0f1584d636fd353c4ab67eb08ad73af8af3b7",
-      "sourceModifiedMs": 1798397565000
+      "bytes": 11052,
+      "sha256": "6fc947a87e2cd7b5898e7f0593f0fead9c071306cc37c850ccc490544710030f",
+      "sourceModifiedMs": 1798412713000
     },
     "kill_att": {
-      "bytes": 4988,
-      "sha256": "6f1f6ce0c662635650d66865fd563b23000307ffafaaaecd9730399f4110070a",
-      "sourceModifiedMs": 1798398313000
+      "bytes": 5102,
+      "sha256": "b8f6b9d06446f7e5c343a6778bf23e0f0cac75bbfbd5e4c54583576aa185a645",
+      "sourceModifiedMs": 1798412713000
     },
     "kill_def": {
-      "bytes": 10963,
-      "sha256": "af80bdae295b7f063eafe1096994c54c276fe004cf9bf5010cd953488165be27",
-      "sourceModifiedMs": 1798397565000
+      "bytes": 11247,
+      "sha256": "7d603f0d5a74a1573fa5b525fd24b796d07f07bb1d4be4a9838ea0b62756196f",
+      "sourceModifiedMs": 1798415566000
     },
     "kill_sup": {
-      "bytes": 3615,
-      "sha256": "4d315976ca0706471037d9a7c2035997ef44ad58a235577db3cbbbc4b483d7f5",
-      "sourceModifiedMs": 1798398313000
+      "bytes": 3633,
+      "sha256": "1c58b622e5e44b6949f40e9076bb4e5e0d02a07d9614e8c60e43d7013c903a39",
+      "sourceModifiedMs": 1798412713000
     },
     "player": {
-      "bytes": 44929,
-      "sha256": "c953bff6adf8ab2b760fe3809ff336baac1df7e868ad6c2f864a961920e8775c",
-      "sourceModifiedMs": 1798398313000
+      "bytes": 45182,
+      "sha256": "6275721398bcd50a22e6ada5eca12dfc4feaca25370407847694eed0bbbef945",
+      "sourceModifiedMs": 1798412713000
     },
     "village": {
-      "bytes": 455784,
-      "sha256": "45a3a380e1357dfefce2d0e2d280756612a5d514b2e4d88c55a5c93dba1d0fd5",
-      "sourceModifiedMs": 1798397565000
+      "bytes": 461783,
+      "sha256": "ba62ee87f5437e194a622df788b0a870838ca8de63be5c658ed2c7a82dab3ff8",
+      "sourceModifiedMs": 1798412713000
     }
   },
   "optionalMissing": [],
