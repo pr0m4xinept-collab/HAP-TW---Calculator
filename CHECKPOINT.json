@@ -4,7 +4,8 @@
   "publishedIndexBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
   "backupBranch": "backup/pre-hap-cds-20261225",
   "developmentBranch": "development/hap-cds",
-  "status": "infrastructure setup; application unchanged",
-  "next": "validate candidate A.112 against published A.107; verify map migration and browser behavior",
-  "releaseApprovalRequired": true
+  "status": "Initial static CI passed; enhanced version and ID regression gate installed; browser and enforcement pending",
+  "next": "Confirm enhanced CI; reconcile A.112 candidate numbering; run browser migration tests; configure required checks before release",
+  "releaseApprovalRequired": true,
+  "initialValidationRun": 51700639207
 }
