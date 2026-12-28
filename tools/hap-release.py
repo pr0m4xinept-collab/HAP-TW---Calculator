@@ -128,7 +128,9 @@ def submit(root):
         subprocess.run(['git','-C',str(root),'commit','-m','HAP: prepare validated release artifacts'],check=True)
     manifest=json.loads((root/MANIFEST).read_text())
     backup='refs/heads/backup/pre-hap-A'+str(manifest['version'])+'-'+manifest['base_commit'][:12]
-    subprocess.run(['git','-C',str(root),'push','origin',manifest['base_commit']+':'+backup],check=True)
+    existing=git(root,'ls-remote','--heads','origin',backup).split()
+    if existing and existing!=[manifest['base_commit'],backup]: raise ValueError('Backup ref already points elsewhere; no overwrite')
+    if not existing: subprocess.run(['git','-C',str(root),'push','origin',manifest['base_commit']+':'+backup],check=True)
     observed=git(root,'ls-remote','--heads','origin',backup).split()
     if len(observed)!=2 or observed[0]!=manifest['base_commit'] or observed[1]!=backup: raise ValueError('Backup ref could not be verified; no candidate push')
     subprocess.run(['git','-C',str(root),'push','origin','HEAD:refs/heads/'+branch],check=True)
