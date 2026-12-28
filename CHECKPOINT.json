@@ -4,8 +4,17 @@
   "publishedIndexBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
   "backupBranch": "backup/pre-hap-cds-20261225",
   "developmentBranch": "development/hap-cds",
-  "status": "Initial static CI passed; enhanced version and ID regression gate installed; browser and enforcement pending",
-  "next": "Confirm enhanced CI; reconcile A.112 candidate numbering; run browser migration tests; configure required checks before release",
+  "status": "A.113 local candidate rebuilt from A.110; static checks passed; not uploaded or released",
+  "next": "Recover A.108; restore regional threat analysis; verify backup coverage and browser migration; upload candidate to development only; reconcile version gate",
   "releaseApprovalRequired": true,
-  "initialValidationRun": 51700639207
+  "initialValidationRun": 51700639207,
+  "audit": {
+    "A107": "21/21 inline scripts",
+    "A108": "not recovered",
+    "A109": "22/22",
+    "A110": "22/22",
+    "A111": "21/22",
+    "A112": "22/25",
+    "A113": "23/23 plus mapper and userscript syntax"
+  }
 }
