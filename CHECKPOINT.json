@@ -4,8 +4,8 @@
   "publishedIndexBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
   "backupBranch": "backup/pre-hap-cds-20261225",
   "developmentBranch": "development/hap-cds",
-  "status": "RC3 local: backup polling reduced to 30s while visible, import validation and confirmation strengthened, Tampermonkey metadata corrected; 25 syntax checks passed; no browser validation or publication",
-  "next": "Functional backup tests, storage coverage, threat ranking tests, profiling map rendering, release gate reconciliation and staging",
+  "status": "A.113 RC4 experimental local/Library candidate: village catalogue, verified file reuse, per-file freshness, multiple snipe windows and backtime. No browser validation, no app code uploaded, no release.",
+  "next": "Functional browser validation of RC4 village picker, data refresh, snipe and backtime, backup/migration, confirm meaning of Black Time, audit mirror pipeline and version gate; do not merge or publish.",
   "releaseApprovalRequired": true,
   "initialValidationRun": 51700639207,
   "audit": {
@@ -21,5 +21,17 @@
     "htmlSha256": "70e49c9ec0aa3b32a6a6d830a0f49bdbc39a2aa46db677603615e6b96eb99103",
     "syntaxChecks": 25,
     "applicationOutsideBackupUnchanged": true
+  },
+  "rc4": {
+    "htmlSha256": "af03736507a4d41cb75dda1b5d8a3d88b212aa491b83ae54ae74bc7b05b077ee",
+    "tampermonkeySha256": "1426059219fa1f32e5500bcac2d61fd5e513634892efa8fc70d1bc5a4ef5d335",
+    "syntax": 25,
+    "arithmetic": 10,
+    "cacheConditions": 5,
+    "selectionResolution": 1,
+    "htmlLibraryId": "libfile_fde3_f-a2b9d4122c6081919ca55cb04958b7ae_f90e889b653c8191a9c5de65336216d2",
+    "txtLibraryId": "libfile_fde3_f-5b6cbeaafd808191ba2f133312bc354f_f90e889b653c8191a9c5de65336216d2",
+    "projectLibraryId": "libfile_fde3_f-dc82cc78030881919ba40f4853539b5c_f90e889b653c8191a9c5de65336216d2",
+    "roadmapLibraryId": "libfile_fde3_f-a74e1533147c8191a0f5f899f33e9634_f90e889b653c8191a9c5de65336216d2"
   }
 }
