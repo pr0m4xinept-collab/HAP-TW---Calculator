@@ -4,8 +4,8 @@
   "publishedIndexBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
   "backupBranch": "backup/pre-hap-cds-20261225",
   "developmentBranch": "development/hap-cds",
-  "status": "A.113 local candidate rebuilt from A.110; static checks passed; not uploaded or released",
-  "next": "Recover A.108; restore regional threat analysis; verify backup coverage and browser migration; upload candidate to development only; reconcile version gate",
+  "status": "A.113 RC2 local candidate: restored six threat rankings, added backup import busy guard; mapper and userscript syntax passed; browser navigation blocked by environment; not uploaded",
+  "next": "Functional threat and backup tests including IndexedDB and disk permissions; audit storage coverage; reconcile version gate; stage candidate without publishing",
   "releaseApprovalRequired": true,
   "initialValidationRun": 51700639207,
   "audit": {
