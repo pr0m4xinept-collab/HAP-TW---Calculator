@@ -4,8 +4,8 @@
   "publishedIndexBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
   "backupBranch": "backup/pre-hap-cds-20261225",
   "developmentBranch": "development/hap-cds",
-  "status": "A.113 RC4 experimental local/Library candidate: village catalogue, verified file reuse, per-file freshness, multiple snipe windows and backtime. No browser validation, no app code uploaded, no release.",
-  "next": "Functional browser validation of RC4 village picker, data refresh, snipe and backtime, backup/migration, confirm meaning of Black Time, audit mirror pipeline and version gate; do not merge or publish.",
+  "status": "A.113 RC5 local/Library candidate; release automation installed on development/hap-cds only. No application upload, merge, or publication.",
+  "next": "Run full RC5 browser/game validation and real main ID comparison; resolve source coverage and regressions; prepare validated stable pair with tools/hap-release.py, submit for review only after physical evidence; require owner approval and configure required main checks before merger.",
   "releaseApprovalRequired": true,
   "initialValidationRun": 51700639207,
   "audit": {
@@ -33,5 +33,26 @@
     "txtLibraryId": "libfile_fde3_f-5b6cbeaafd808191ba2f133312bc354f_f90e889b653c8191a9c5de65336216d2",
     "projectLibraryId": "libfile_fde3_f-dc82cc78030881919ba40f4853539b5c_f90e889b653c8191a9c5de65336216d2",
     "roadmapLibraryId": "libfile_fde3_f-a74e1533147c8191a0f5f899f33e9634_f90e889b653c8191a9c5de65336216d2"
+  },
+  "rc5": {
+    "htmlSha256": "85704a2c92e603334e34ed52b78f259eee7a5bbf19c25486d7eefac09f9328f7",
+    "tampermonkeySha256": "b9501c680d96e21c68a9ccb4cf6fed9bfe145a566678bd261772b3cbbf13c12e",
+    "syntax": 25,
+    "truthAndIsolation": 32,
+    "htmlLibraryId": "libfile_fde3_f-e7df89ce416081918647d1fb8ac22142_f90e889b653c8191a9c5de65336216d2",
+    "txtLibraryId": "libfile_fde3_f-3a984f1c9b5481919a77cb8da4ca14b5_f90e889b653c8191a9c5de65336216d2",
+    "auditLibraryId": "libfile_fde3_f-25e541044ab4819199fbc4d6de6d2424_f90e889b653c8191a9c5de65336216d2",
+    "browserValidated": false
+  },
+  "releaseAutomation": {
+    "script": "tools/hap-release.py",
+    "workflow": ".github/workflows/hap-checks.yml",
+    "procedure": "RELEASE.md",
+    "unitTests": 12,
+    "localDryRun": "real RC5 pair; synthetic A107 baseline; prepare and verify passed; RC promotion, mutation and main writes blocked",
+    "workflowCommit": "bc48ff09d2e65f8b03d12c985daafa04c898f404",
+    "submissionTestedRemotely": false,
+    "branchProtectionConfigured": false,
+    "mainCommitAtAudit": "53068fb12c9c5543c4185ab507b8855f3c2e7f6b"
   }
 }
