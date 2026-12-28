@@ -25,17 +25,15 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          if [ -f release/manifest.json ]; then
+          if git diff --quiet origin/main -- index.html release/Tampermonkey.txt release/manifest.json; then
+            python3 tests/check-html.py
+            python3 tests/release_gate.py
+            python3 tests/release_gate.py --next
+          else
+            test -f release/manifest.json
             if [ "$EVENT" = pull_request ]; then
               python3 tools/hap-release.py verify --promotion
             else
               python3 tools/hap-release.py verify
-            fi
-          else
-            python3 tests/check-html.py
-            python3 tests/release_gate.py
-            python3 tests/release_gate.py --next
-            if [ "$EVENT" = pull_request ]; then
-              git diff --exit-code origin/main -- index.html
             fi
           fi
