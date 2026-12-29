@@ -4,8 +4,8 @@
   "publishedIndexBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
   "backupBranch": "backup/pre-hap-cds-20261225",
   "developmentBranch": "development/hap-cds",
-  "status": "A.113 RC6 local/Library candidate: storage and integral/map backup regressions corrected, A108 recovered, backup core regression suite integrated into development CI. No app upload, main edit or publication.",
-  "next": "Browser test RC6 in actual Chromium using disposable local data: real IndexedDB export/import, migration and rollback across versions, map picker, filters and world-source; validate official source collector and unit/building config PT/BR; complete true main ID comparison and stable release gate; explicit owner approval only after physical tests. Do not publish RC.",
+  "status": "A.113 RC7 Data Integrity candidate saved to Library, collector and read-only mirror audit integrated on development only. Latest proven published app A.107 unchanged. No RC publication.",
+  "next": "Browser test RC7 on Chromium/Opera GX with disposable IndexedDB and migration data; actual A107–A112 functionality and map filtering, load profiling; live isolated collector test official PT and additional verified BR worlds, world config and clock calibration; branch protection and rollback PR trial; no release without owner approval and functional evidence.",
   "releaseApprovalRequired": true,
   "initialValidationRun": 51700639207,
   "audit": {
@@ -90,5 +90,49 @@
     "regressionTest": "tests/backup-regression.js",
     "browserValidated": false,
     "actualMainIDComparison": false
+  },
+  "rc7": {
+    "htmlSha256": "813af060afdf37a31e1bc264d1324421ff18bf83a99d423041ee709fc8a99195",
+    "tampermonkeySha256": "d89f9f999b0392bb685957af2208024ac48a61b5b6f045237e88395ffbac0bc5",
+    "htmlLibraryId": "libfile_fde3_f-20328f20292c8191bcf7f0903cdd307f_f90e889b653c8191a9c5de65336216d2",
+    "txtLibraryId": "libfile_fde3_f-956d2490ab1c81918b53a9fc81cf6ace_f90e889b653c8191a9c5de65336216d2",
+    "libraryVersion": 1,
+    "auditLibraryId": "libfile_fde3_f-ecaab3f7a0508191b59864701f50fe33_f90e889b653c8191a9c5de65336216d2",
+    "testPackageLibraryId": "libfile_fde3_f-75834519e8d88191b890961066bc5f6c_f90e889b653c8191a9c5de65336216d2",
+    "syntax": 25,
+    "backupCoreVM": 25,
+    "truthAndIsolation": 32,
+    "worldIntegrityVM": 20,
+    "cacheConditions": 5,
+    "selectionResolution": 1,
+    "arithmetic": 10,
+    "rc6StaticIDsPreserved": 457,
+    "browserValidated": false,
+    "actualMainIDComparison": false,
+    "collectorWorkflowRun": 52495803258,
+    "collectorJob": 162405028894,
+    "collectorCommit": "f6bd6dd560852d2a33d1bd43e20040d950081768",
+    "backupTestCommit": "1cea1c673113580f1d49db89944300a1d9a681d4",
+    "collectorTests": 16,
+    "liveMirrorAuditUTC": "2026-12-29T09:56:26Z",
+    "mirrorAudit": {
+      "PT119": {
+        "villages": 65508,
+        "players": 5839,
+        "tribes": 144,
+        "unknownOwners": 0,
+        "unknownTribes": 0
+      },
+      "PTc1": {
+        "villages": 11774,
+        "players": 1380,
+        "tribes": 58,
+        "unknownOwners": 0,
+        "unknownTribes": 0
+      }
+    },
+    "independentOfficialServerComparison": false,
+    "collectorActiveOnMain": false,
+    "mainCommitAtAudit": "53068fb12c9c5543c4185ab507b8855f3c2e7f6b"
   }
 }
