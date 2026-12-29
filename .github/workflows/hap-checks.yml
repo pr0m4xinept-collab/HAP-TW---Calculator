@@ -67,6 +67,8 @@ jobs:
         run: node tests/world-model-regression.js index.html --legacy-ok
       - name: Validate atomic world synchronization regressions
         run: node tests/world-sync-regression.js index.html --legacy-ok
+      - name: Validate RC11 construction and map quality (after candidate installation)
+        run: node tests/construction-map-regression.js index.html --legacy-ok
       - name: Check historical static ID contract
         run: python3 tests/candidate-contract.py tests/candidate-contract.json
       - name: Restore actual published A107 in disposable local repository
