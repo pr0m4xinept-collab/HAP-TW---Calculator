@@ -13,6 +13,7 @@ const script=[
  take('const MP=','let mCarry='),
  take('const PX_KEYS=','// Do not change the original engine unless the player opts in.').replace(/function pxRead\(\)[\s\S]*?(?=function pxProblem\()/,''),
  take('function travelSeconds(','function travelRead('),
+ take('function vlLevels(','function vlFields('),
  'globalThis.baseUnits=U;globalThis.baseBuildings=B;globalThis.mk=DEFAULT_BO;globalThis.tableMax=maxB;globalThis.mbc=MBC;'
 ].join('\n');
 const c=vm.createContext({});vm.runInContext(script,c);
@@ -45,6 +46,7 @@ test('official speed is per field; bonus applied only once',()=>{c.wpActive=p119
 const levels=Object.fromEntries(c.mk.map(k=>[k,0]));Object.assign(levels,{main:20,smith:20,market:10,wood:20,stone:20,iron:20,farm:30,storage:30,snob:1});
 const limits=Object.fromEntries(c.baseBuildings.map(b=>[b[0],b[2]])),p={initial:levels,target:{...levels,snob:2},stock:[350000,350000,350000],extra:[0,0,0],existing:0,reserve:.25,reserveMode:'goal',limit:0,bonus:0,buildBonus:0,productionBonus:0,speed:5,goal:'custom',min:0,jobs:[],worldLimits:{...limits,snob:1}};
 const cfg={mines:[20,20,20],hq:20,policy:0,early:8,seed:1,noise:0,preventive:false};
+test('saved village accepts Academy 3 independent of current world, rejects unsupported 4',()=>{a.equal(c.vlLevels({...levels,snob:3}).snob,3);a.throws(()=>c.vlLevels({...levels,snob:4}));a.equal(c.vlLevels(levels).snob,1)});
 const x={qty:Object.fromEntries(c.baseUnits.filter(u=>['spear','sword','axe','spy','light','ram','catapult','archer','marcher','heavy'].includes(u[0])).map(u=>[u[0],0])),research:true,scShare:0,farmShare:0,scRate:0,farmRate:0};
 test('level 2 retained but province with max 1 blocks growth',()=>{const r=c.gSim(p);a.equal(r.complete,false);a.match(r.blocked,/limites/);a.equal(r.rows.length,0);a.equal(p.target.snob,2)});
 test('classic allows actual economic plan to build Academy 2',()=>{const r=c.gSim({...p,worldLimits:{...limits,snob:3}});a.equal(r.complete,true,r.blocked);a.equal(r.l.snob,2);a.ok(r.rows.some(r=>r.k==='snob'&&r.n===2))});
@@ -54,4 +56,5 @@ test('parallel recruitment model blocks invalid world level',()=>{const r=c.pxSi
 test('parallel model builds Academy 2 for supported world',()=>{const r=c.pxSim({...p,parallel:x,worldLimits:{...limits,snob:3}},cfg);a.equal(r.complete,true,r.blocked);a.equal(r.l.snob,2)});
 test('alternative economic floor cannot overrun mine limit',()=>{const r=c.gSim({...p,target:levels,worldLimits:{...limits,wood:20}},25);a.equal(r.complete,false);a.match(r.blocked,/limites/)});
 test('candidate generator honors known maxima',()=>{const v=c.mCandidates({...p,target:levels,worldLimits:{...limits,wood:20,stone:21,iron:22,main:20}},25);a.equal(v.length,25);a.ok(v.every(v=>v.mines[0]<=20&&v.mines[1]<=21&&v.mines[2]<=22&&v.hq<=20))});
+test('level 3 has supported finite costs and population',()=>{a.ok(c.mbc.snob[3].c.every(Number.isFinite));a.ok(Number.isFinite(c.mbc.snob[3].p));});
 console.log(n,'RC10 world model and calculator tests passed');

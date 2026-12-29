@@ -26,6 +26,7 @@ const respond=(i,p,max)=>{a.match(requests[i].url,/get_unit_info$/);a.match(requ
  c.wpEffective={speed:6,unitSpeed:.5};test('overrides do not double-scale official rates',()=>a.equal(c.rc10Rate('spear').source,'estimate'));
  c.mRunning=true;i=requests.length;a.equal(await c.rc10SyncWorld(),false);
  test('synchronization does not interrupt an active intelligent simulation',()=>a.equal(requests.length,i));
- c.mRunning=false;set(pt);test('snapshot belonging to another world is not used',()=>{a.equal(c.rc10Snapshot(),null);a.equal(c.rc10Limit('snob'),1)});
+ c.mRunning=false;const confirmed=c.rc10WorldSnapshot;const oldAll=c.all;c.all=()=>{throw Error('render failure')};i=requests.length;q=c.rc10SyncWorld();respond(i,cl,2);a.equal(await q,false);c.all=oldAll;test('render failure restores last complete model',()=>a.equal(c.rc10WorldSnapshot,confirmed));
+ set(pt);test('snapshot belonging to another world is not used',()=>{a.equal(c.rc10Snapshot(),null);a.equal(c.rc10Limit('snob'),1)});
  console.log(n,'RC10 synchronization tests passed (VM mocks; no browser/network)');
 })().catch(e=>{console.error(e);process.exit(1)});

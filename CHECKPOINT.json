@@ -4,8 +4,8 @@
   "publishedIndexBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
   "backupBranch": "backup/pre-hap-cds-20261225",
   "developmentBranch": "development/hap-cds",
-  "status": "A.113 RC9 clock uncertainty, strict operation margins and direct unit/building XML candidate privately saved. Exact published A107 static ID contract and disposable rollback validated; official XML audits PT119/PTc1 passed. No main index change or publication.",
-  "next": "Validate full RC9 in isolated browser and authenticated PT119/PTc1 Tampermonkey; confirm CORS, clock precision, actual IndexedDB backup/migration, official unit/building interpretation and rules; complete full A107–A112 functional parity, FPS and performance tests; require main branch protection and approved collector activation before promotion. No deployment without functional evidence and owner approval.",
+  "status": "A.113 RC10 private candidate, original roadmap consolidated; world-aware planning limits and validated public speed interpretation integrated, 33 candidate-specific VM checks passed. Actual official PT119/PTc1 unit/building data and six speed reference anchors each verified by read-only GitHub audit. Main and previous files preserved; no publication.",
+  "next": "Follow PROJECT_PLAN.md P0 gates: private actual Chromium smoke and migration A107–A112; authenticated Tampermonkey clock/CORS without sending commands; complete official stats/cost/time/capacity semantics, FPS and functional parity; approve and activate production mirror refresh and branch protection only with owner authorization. No candidate promotion before exact-version evidence.",
   "releaseApprovalRequired": true,
   "initialValidationRun": 51700639207,
   "audit": {
@@ -249,6 +249,96 @@
       "direct": true,
       "clientCORSValidated": false,
       "automaticallyAppliedToCalculators": false
+    },
+    "mainCommitAtAudit": "53068fb12c9c5543c4185ab507b8855f3c2e7f6b",
+    "branchProtectionConfigured": false,
+    "collectorActiveOnMain": false,
+    "releaseApprovalRequired": true
+  },
+  "masterPlan": "PROJECT_PLAN.md",
+  "rc10": {
+    "htmlFilename": "TW_HAP_Tactical_Suite_A113_RC10.html",
+    "tampermonkeyFilename": "TW_HAP_Tactical_Suite_A113_RC10_Tampermonkey.txt",
+    "auditFilename": "HAP_Projeto_Mestre_A113_RC10.md",
+    "testPackageFilename": "HAP_A113_RC10_Validacao.zip",
+    "htmlSha256": "cbcec784c1b3a737776a283a83f8093207d18466e3c31951b4d07d30fb031fa7",
+    "tampermonkeySha256": "60b56cfca460d4de6e7b7eaa3f10a1680710089653b76611df37585f33387a74",
+    "syntax": 25,
+    "worldModelVM": 25,
+    "synchronizationVM": 8,
+    "clockAndOperationsVM": 20,
+    "backupCoreVM": 25,
+    "truthAndIsolation": 32,
+    "worldIntegrityVM": 20,
+    "mapPerformanceAndFunctional": 20,
+    "cacheConditions": 5,
+    "selectionResolution": 1,
+    "staticIDsPreserved": 457,
+    "actualMainIDComparison": true,
+    "actualMainIDsMissing": 0,
+    "actualPublishedRollbackDisposable": true,
+    "ciRun": 52580956993,
+    "ciCommit": "cbe1ff0e42e9cbbeeb1d10e637920e4e02385714",
+    "legacyBrowserStartupValidated": true,
+    "browserValidated": false,
+    "officialUnitBuildingAudit": {
+      "utc": "2026-12-29T18:01:32Z",
+      "PT119": {
+        "worldSpeed": 1.5,
+        "unitSpeed": 0.6,
+        "spearSpeedRaw": "20",
+        "snobMaxLevelRaw": 1,
+        "independentAnchors": 6
+      },
+      "PTc1": {
+        "worldSpeed": 5,
+        "unitSpeed": 0.5,
+        "spearSpeedRaw": "7.2",
+        "snobMaxLevelRaw": 3,
+        "independentAnchors": 6
+      },
+      "direct": true,
+      "clientCORSValidated": false,
+      "appliedToCalculators": [
+        "building max levels within supported catalog",
+        "unit speed only when independent anchors and effective profile agree"
+      ],
+      "unitFields": [
+        "attack",
+        "build_time",
+        "carry",
+        "defense",
+        "defense_archer",
+        "defense_cavalry",
+        "pop",
+        "speed"
+      ],
+      "buildingFields": [
+        "build_time",
+        "build_time_factor",
+        "iron",
+        "iron_factor",
+        "max_level",
+        "min_level",
+        "pop",
+        "pop_factor",
+        "stone",
+        "stone_factor",
+        "wood",
+        "wood_factor"
+      ],
+      "otherFieldsNotYetInterpreted": true
+    },
+    "mirrorAudit": {
+      "PT119": {
+        "oldestMandatoryPublicationHours": 9.16,
+        "villages": 65508
+      },
+      "PTc1": {
+        "oldestMandatoryPublicationHours": 9.15,
+        "villages": 11774
+      },
+      "productionRefreshActivated": false
     },
     "mainCommitAtAudit": "53068fb12c9c5543c4185ab507b8855f3c2e7f6b",
     "branchProtectionConfigured": false,
