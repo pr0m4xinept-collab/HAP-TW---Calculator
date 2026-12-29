@@ -40,7 +40,7 @@ jobs:
             python -m playwright install --with-deps chromium
           fi
       - name: Run actual RC11 browser test, no live game actions
-        run: python cds/tests/browser-smoke.py candidate/index.html
+        run: python candidate/tests/browser-smoke-preview.py candidate/index.html
       - name: Save approved test artifact (not a deployment)
         uses: actions/upload-artifact@v4
         with:
