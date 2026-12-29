@@ -4,8 +4,8 @@
   "publishedIndexBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
   "backupBranch": "backup/pre-hap-cds-20261225",
   "developmentBranch": "development/hap-cds",
-  "status": "A.113 RC8 exact map performance and selection integrity local/Library candidate; direct official source audit passed, browser startup of A107 validated and RC8 browser suite staged. No main index change or publication.",
-  "next": "Validate RC8 complete in isolated browser candidate (real IndexedDB, map picker, backups, migration A107-A112); verify official unit/building data and clock for Snipe/Backtime, measure actual canvas FPS, regularize stale public mirror after approved release; protect main with mandatory checks and test rollback PR in disposable branch. No release without physical tests and explicit approval.",
+  "status": "A.113 RC9 clock uncertainty, strict operation margins and direct unit/building XML candidate privately saved. Exact published A107 static ID contract and disposable rollback validated; official XML audits PT119/PTc1 passed. No main index change or publication.",
+  "next": "Validate full RC9 in isolated browser and authenticated PT119/PTc1 Tampermonkey; confirm CORS, clock precision, actual IndexedDB backup/migration, official unit/building interpretation and rules; complete full A107–A112 functional parity, FPS and performance tests; require main branch protection and approved collector activation before promotion. No deployment without functional evidence and owner approval.",
   "releaseApprovalRequired": true,
   "initialValidationRun": 51700639207,
   "audit": {
@@ -65,7 +65,9 @@
     "unitTests": 10,
     "manualWorkflowActiveOnMain": false,
     "remoteRollbackTested": false,
-    "requiresFunctionalEvidence": true
+    "requiresFunctionalEvidence": true,
+    "disposableActualA107RollbackTested": true,
+    "disposableRun": 52573522948
   },
   "historicalA108": {
     "libraryId": "libfile_fde3_f-977ee45c2cc88191b7619dbc11c60639_f90e889b653c8191a9c5de65336216d2",
@@ -210,5 +212,47 @@
     "collectorActiveOnMain": false,
     "mainCommitAtAudit": "53068fb12c9c5543c4185ab507b8855f3c2e7f6b",
     "liveOfficialAuditProcedure": "tests/live-source-check.py (explicit commit marker only; no publication)"
+  },
+  "rc9": {
+    "htmlSha256": "104ad180315d3eaff4a66be20960f8ea6f875716462e7eca74b6e50aa908d50c",
+    "tampermonkeySha256": "8c9105838562e14abca260fad5132800e3b67918fe57fa7209d48c11f8ea5dab",
+    "htmlFilename": "TW_HAP_Tactical_Suite_A113_RC9.html",
+    "tampermonkeyFilename": "TW_HAP_Tactical_Suite_A113_RC9_Tampermonkey.txt",
+    "auditFilename": "HAP_A113_RC9_Auditoria.md",
+    "testPackageFilename": "HAP_A113_RC9_Validacao.zip",
+    "syntax": 25,
+    "clockAndOperationsVM": 20,
+    "backupCoreVM": 25,
+    "truthAndIsolation": 32,
+    "worldIntegrityVM": 20,
+    "mapPerformanceAndFunctional": 20,
+    "cacheConditions": 5,
+    "selectionResolution": 1,
+    "staticIDsPreserved": 457,
+    "actualMainIDComparison": true,
+    "actualMainIDsMissing": 0,
+    "actualPublishedRollbackDisposable": true,
+    "ciRun": 52573522948,
+    "ciCommit": "8bbb57fc6d096d41f94e261a4557e436e0ee2704",
+    "legacyBrowserStartupValidated": true,
+    "browserValidated": false,
+    "officialUnitBuildingAudit": {
+      "utc": "2026-12-29T17:20:46Z",
+      "PT119": {
+        "spearSpeedRaw": "20",
+        "snobMaxLevelRaw": "1"
+      },
+      "PTc1": {
+        "spearSpeedRaw": "7.2",
+        "snobMaxLevelRaw": "3"
+      },
+      "direct": true,
+      "clientCORSValidated": false,
+      "automaticallyAppliedToCalculators": false
+    },
+    "mainCommitAtAudit": "53068fb12c9c5543c4185ab507b8855f3c2e7f6b",
+    "branchProtectionConfigured": false,
+    "collectorActiveOnMain": false,
+    "releaseApprovalRequired": true
   }
 }

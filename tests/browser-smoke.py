@@ -30,6 +30,20 @@ def run(path, executable):
                 print('LEGACY: RC8 map and backup smoke checks not applicable to this published application')
                 assert not errors,errors
                 return
+            if 'function rc9Precision(' in source:
+                assert page.locator('#hapRC9Clock').count()==1
+                assert page.locator('#hapRC9Official').count()==1
+                # Fake XML only in this isolated test, never in the app's normal data pipeline.
+                result=page.evaluate("""()=>{const x=rc9OfficialTable('units','<config><spear><speed>18.000</speed><attack>10</attack></spear></config>');let bad=0;for(const xml of ['<foo/>','<!DOCTYPE x><config/>','<config><spear><speed>abc</speed></spear></config>','<config><spear><speed>1</speed><speed>2</speed></spear></config>']){try{rc9OfficialTable('units',xml)}catch(e){bad++}}return [x.rows[0].data.speed,x.rows[0].data.carry??null,bad]}""")
+                assert result==['18.000',None,4],result
+                page.locator('#rc9ManualClock').evaluate("(el)=>{el.value='2030-01-02 12:00:00';el.dispatchEvent(new Event('input',{bubbles:true}))}")
+                page.locator('#rc9ManualSample').evaluate('(el)=>el.click()')
+                assert not page.locator('#rc9ApplyClock').is_disabled()
+                page.locator('#rc9ApplyClock').evaluate('(el)=>el.click()')
+                assert page.locator('#opNow').input_value().startswith('02/01/2030 12:00:0')
+                page.locator('#rc9ClearClock').evaluate('(el)=>el.click()')
+                assert page.locator('#opNow').input_value()==''
+                print('PASS RC9 actual browser DOM, manual game-clock calibration and raw official XML parser')
             seed=page.evaluate("""async()=>{const host='pt119.tribalwars.com.pt',time=Date.now()-10000,raw={ally:'10,TestOwn,OWN,1,1,100,100,1\\n20,TestOther,OTHER,1,1,200,200,2\\n',player:'100,TestPlayer,10,1,100,1\\n200,OtherPlayer,20,1,200,2\\n',village:'1,TestVillage,10,20,100,100,0\\n2,OtherVillage,11,21,200,200,0\\n3,Barbarian,12,22,0,50,0\\n'};localStorage.setItem('hap-ci-check','original');return await new Promise((ok,no)=>{const r=indexedDB.open('hap-tribos-mapper-v1',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('worlds'))r.result.createObjectStore('worlds')};r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('worlds','readwrite');t.objectStore('worlds').put({raw,time,world:host,source:'manual'},host);t.oncomplete=()=>{d.close();ok(true)};t.onerror=()=>no(t.error)}})}""")
             assert seed
             page.locator('[data-view="mapper"]').first.click()
