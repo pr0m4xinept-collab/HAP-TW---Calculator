@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "baseline": "53068fb12c9c5543c4185ab507b8855f3c2e7f6b",
-  "version": "A.113 RC9",
-  "sha256": "104ad180315d3eaff4a66be20960f8ea6f875716462e7eca74b6e50aa908d50c",
+  "version": "A.113 RC10",
+  "sha256": "cbcec784c1b3a737776a283a83f8093207d18466e3c31951b4d07d30fb031fa7",
   "static_ids": [
     "bac",
     "bai",

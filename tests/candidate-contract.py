@@ -1,5 +1,5 @@
 """Static ID compatibility comparison; never treats it as functional certification."""
-import hashlib,json,subprocess,sys
+import hashlib,json,subprocess,sys,re
 from pathlib import Path
 from html.parser import HTMLParser
 class IDs(HTMLParser):
@@ -9,7 +9,7 @@ class IDs(HTMLParser):
 def extract(raw):
     p=IDs();p.feed(raw.decode('utf-8'));return p.ids
 def manifest(path):
-    raw=Path(path).read_bytes();return {'schema':1,'baseline':'53068fb12c9c5543c4185ab507b8855f3c2e7f6b','version':'A.113 RC9','sha256':hashlib.sha256(raw).hexdigest(),'static_ids':sorted(extract(raw))}
+    raw=Path(path).read_bytes();return {'schema':1,'baseline':'53068fb12c9c5543c4185ab507b8855f3c2e7f6b','version':(re.search(r'<title>[^<]*?(A\.\d+ RC\d+)',raw.decode('utf-8')) or [None,'candidate'])[1],'sha256':hashlib.sha256(raw).hexdigest(),'static_ids':sorted(extract(raw))}
 if sys.argv[1]=='--create':
     print(json.dumps(manifest(sys.argv[2]),indent=2));sys.exit(0)
 contract=json.loads(Path(sys.argv[1]).read_text())

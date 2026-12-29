@@ -44,6 +44,18 @@ def run(path, executable):
                 page.locator('#rc9ClearClock').evaluate('(el)=>el.click()')
                 assert page.locator('#opNow').input_value()==''
                 print('PASS RC9 actual browser DOM, manual game-clock calibration and raw official XML parser')
+            if 'function rc10BuildModel(' in source:
+                # These are deliberately synthetic, isolated network fixtures, NOT live server claims.
+                host="ptc1.tribalwars.com.pt"
+                units='<config>'+''.join(f'<{k}><speed>{v}</speed></{k}>' for k,v in {'spear':'7.2','sword':'8.8','spy':'3.6','light':'4','ram':'12','snob':'14'}.items())+'</config>'
+                buildings='<config>'+''.join(f'<{k}><max_level>{v}</max_level></{k}>' for k,v in {'main':30,'farm':30,'storage':30,'wood':30,'stone':30,'iron':30,'snob':3}.items())+'</config>'
+                def response(xml):
+                    return lambda route: route.fulfill(status=200,headers={'Access-Control-Allow-Origin':'*','Content-Type':'application/xml'},body=xml)
+                page.route('https://'+host+'/interface.php?func=get_unit_info',response(units))
+                page.route('https://'+host+'/interface.php?func=get_building_info',response(buildings))
+                result=page.evaluate("""async()=>{const p=wpParse('<config><speed>5</speed><unit_speed>0.5</unit_speed><game><archer>0</archer><knight>0</knight></game><snob><gold>0</gold></snob></config>','ptc1.tribalwars.com.pt','synthetic browser fixture');wpApply(p,false,wpDefaults(p));const ok=await rc10SyncWorld();$('b-snob').value='2';const snapshot=[ok,rc10Limit('snob'),rc10Rate('spear').source,rc10TravelSeconds([0,0],[3,4],'spear',5,.5),$('b-snob').value];wpApply(null,false,wpDefaults(null));snapshot.push(rc10Limit('snob'),$('b-snob').value);$('b-snob').value='0';all();return snapshot}""")
+                assert result==[True,3,'official',2160,'2',1,'2'],result
+                print('PASS RC10 browser synchronization with synthetic XML, official-speed interpretation, and no truncation on world change')
             seed=page.evaluate("""async()=>{const host='pt119.tribalwars.com.pt',time=Date.now()-10000,raw={ally:'10,TestOwn,OWN,1,1,100,100,1\\n20,TestOther,OTHER,1,1,200,200,2\\n',player:'100,TestPlayer,10,1,100,1\\n200,OtherPlayer,20,1,200,2\\n',village:'1,TestVillage,10,20,100,100,0\\n2,OtherVillage,11,21,200,200,0\\n3,Barbarian,12,22,0,50,0\\n'};localStorage.setItem('hap-ci-check','original');return await new Promise((ok,no)=>{const r=indexedDB.open('hap-tribos-mapper-v1',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('worlds'))r.result.createObjectStore('worlds')};r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('worlds','readwrite');t.objectStore('worlds').put({raw,time,world:host,source:'manual'},host);t.oncomplete=()=>{d.close();ok(true)};t.onerror=()=>no(t.error)}})}""")
             assert seed
             page.locator('[data-view="mapper"]').first.click()
