@@ -5,6 +5,7 @@ from pathlib import Path
 
 FILES=('index.html','release/Tampermonkey.txt','release/manifest.json','release/functional-evidence.json')
 RECORD='release/rollback.json'
+EVIDENCE='release/rollback-evidence.json'
 BACKUP=re.compile(r'backup/[A-Za-z0-9][A-Za-z0-9._/-]{0,150}\Z')
 
 def git(root,*args,ok=True):
@@ -59,21 +60,26 @@ def prepare(root,backup,fetch=False):
         if b is None: path.unlink(missing_ok=True)
         else:
             path.parent.mkdir(parents=True,exist_ok=True); path.write_bytes(b)
-    (root/RECORD).parent.mkdir(exist_ok=True); (root/RECORD).write_text(json.dumps(record,indent=2)+'\n')
+    (root/RECORD).parent.mkdir(exist_ok=True); (root/RECORD).write_text(json.dumps(record,indent=2)+'\n'); (root/EVIDENCE).unlink(missing_ok=True)
     print('Restoration prepared locally; no push or merge.')
     return record
 
-def verify(root,fetch=False):
+def verify(root,fetch=False,promotion=False):
     rec=json.loads(checkout_bytes(root,RECORD)); expected,files=source(root,rec.get('backup_branch'),fetch)
     if rec!=expected: raise ValueError('Rollback record mismatch or main/backup changed')
     for p,b in files.items():
         if checkout_bytes(root,p)!=b: raise ValueError('Restored artifact differs from backup: '+p)
-    allowed=set(FILES)|{RECORD}
+    allowed=set(FILES)|{RECORD,EVIDENCE}
     # Compare committed PR/push content and any working-tree edits to published main.
     changed=set(git(root,'diff','--name-only','refs/remotes/origin/main').decode().splitlines())
     changed.update(git(root,'ls-files','--others','--exclude-standard').decode().splitlines())
     if changed-allowed: raise ValueError('Rollback modifies unrelated files: '+str(sorted(changed-allowed)))
-    print('Exact backup artifacts verified; owner review and browser/migration checks still required.')
+    if promotion:
+        raw=checkout_bytes(root,EVIDENCE)
+        if raw is None: raise ValueError('Rollback requires recorded functional/migration evidence before merge')
+        e=json.loads(raw); checks=e.get('checks'); notes=e.get('evidence'); required={'browser','backup-restore','migration'}
+        if e.get('base_commit')!=rec['base_commit'] or e.get('target_commit')!=rec['target_commit'] or not isinstance(e.get('reviewer'),str) or not e['reviewer'].strip() or not isinstance(checks,dict) or not isinstance(notes,dict) or any(checks.get(k)!='passed' or not isinstance(notes.get(k),str) or not notes[k].strip() for k in required): raise ValueError('Functional evidence incomplete or not bound to exact rollback')
+    print('Exact backup artifacts verified; owner review remains mandatory.')
     return rec
 
 class Tests(unittest.TestCase):
@@ -97,16 +103,20 @@ class Tests(unittest.TestCase):
         git(self.r,'switch','-c','unpublished');(self.r/'index.html').write_bytes(b'unpublished');git(self.r,'commit','-am','unpublished');git(self.r,'update-ref','refs/remotes/origin/backup/unpublished',commit(self.r,'HEAD'));git(self.r,'switch','development/test');self.assertRaises(ValueError,prepare,self.r,'backup/unpublished')
     def test_base_changed(self):
         prepare(self.r,'backup/old');git(self.r,'update-ref','refs/remotes/origin/main',self.old);self.assertRaises(ValueError,verify,self.r)
+    def test_promotion_requires_evidence(self):
+        prepare(self.r,'backup/old');self.assertRaises(ValueError,verify,self.r,promotion=True)
+    def test_wrong_evidence_target(self):
+        r=prepare(self.r,'backup/old');(self.r/EVIDENCE).write_text(json.dumps({'base_commit':r['base_commit'],'target_commit':'wrong'}));self.assertRaises(ValueError,verify,self.r,promotion=True)
     def test_bad_ref(self):
         for x in ('main','backup/../main','backup/a.lock','backup/','backup/a//b','backup/x;echo hi','backup/-foo'):
             self.assertRaises(ValueError,valid_name,x)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();sub=p.add_subparsers(dest='cmd',required=True);sub.add_parser('selftest');a=sub.add_parser('prepare');a.add_argument('backup');a.add_argument('--fetch',action='store_true');v=sub.add_parser('verify');v.add_argument('--fetch',action='store_true');args=p.parse_args()
+    p=argparse.ArgumentParser();sub=p.add_subparsers(dest='cmd',required=True);sub.add_parser('selftest');a=sub.add_parser('prepare');a.add_argument('backup');a.add_argument('--fetch',action='store_true');v=sub.add_parser('verify');v.add_argument('--fetch',action='store_true');v.add_argument('--promotion',action='store_true');args=p.parse_args()
     if args.cmd=='selftest': unittest.main(argv=[sys.argv[0]])
     else:
         try:
             root=Path(git(Path.cwd(),'rev-parse','--show-toplevel').decode().strip())
             if args.cmd=='prepare': prepare(root,args.backup,args.fetch)
-            else: verify(root,args.fetch)
+            else: verify(root,args.fetch,args.promotion)
         except (ValueError,OSError,subprocess.CalledProcessError) as e: p.exit(1,f'BLOCKED: {e}\n')
