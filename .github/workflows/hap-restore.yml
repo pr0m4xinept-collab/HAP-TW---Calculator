@@ -1,0 +1,67 @@
+name: HAP — Restaurar versão anterior
+on:
+  workflow_dispatch:
+    inputs:
+      backup_branch:
+        description: 'Nome da branch backup/... (consultar Branches)'
+        required: true
+        type: string
+        default: 'backup/pre-hap-cds-20261225'
+      confirm:
+        description: 'Preparar PR de restauro (não publicar automaticamente)'
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: hap-restore
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && inputs.confirm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and prepare restoration
+        env:
+          BACKUP_BRANCH: ${{ inputs.backup_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main:refs/remotes/origin/main
+          git switch -c "development/rollback-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" origin/main
+          python3 tools/hap-rollback.py selftest
+          python3 tools/hap-rollback.py prepare "$BACKUP_BRANCH" --fetch
+          python3 tools/hap-rollback.py verify --fetch
+          python3 tests/check-html.py
+      - name: Preserve current version and open a review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=$(python3 -c 'import json; print(json.load(open("release/rollback.json"))["base_commit"])')
+          BACKUP="refs/heads/backup/pre-restore-${BASE:0:12}"
+          CURRENT=$(git ls-remote --heads origin refs/heads/main | cut -f1)
+          test "$CURRENT" = "$BASE"
+          EXISTING=$(git ls-remote --heads origin "$BACKUP" | cut -f1)
+          if [ -n "$EXISTING" ]; then
+            test "$EXISTING" = "$BASE"
+          else
+            git push origin "$BASE:$BACKUP"
+          fi
+          test "$(git ls-remote --heads origin "$BACKUP" | cut -f1)" = "$BASE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- index.html release
+          git commit -m 'HAP: prepare exact backup restoration'
+          BRANCH=$(git branch --show-current)
+          git push origin "HEAD:refs/heads/$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title 'HAP: restaurar versão anterior' --body 'Restauro de ficheiros exatos de um backup publicado. Backup da versão atual confirmado. Rever testes, compatibilidade do armazenamento e aprovação do proprietário antes de merge. Sem publicação automática.'
