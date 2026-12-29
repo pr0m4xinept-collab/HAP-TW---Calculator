@@ -77,3 +77,12 @@ jobs:
           fi
       - name: Browser startup and candidate storage checks
         run: python tests/browser-smoke.py index.html
+
+  live-source-audit:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-live-worlds]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public market catalogs, maps and world configuration (no publication)
+        run: python3 tests/live-source-check.py
