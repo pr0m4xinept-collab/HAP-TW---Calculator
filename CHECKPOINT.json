@@ -4,13 +4,13 @@
   "publishedIndexBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
   "backupBranch": "backup/pre-hap-cds-20261225",
   "developmentBranch": "development/hap-cds",
-  "status": "A.113 RC5 local/Library candidate; release automation and exact backup restore installed on development/hap-cds only; A.107 backup ref verified. No app upload, main edit or publication.",
-  "next": "Run full RC5 browser/game validation, real main ID comparison and migration tests; obtain explicit owner approval for first stable integration including manual restore workflow. Enable GitHub Actions PR creation and configure protected main checks; exercise rollback PR on disposable published fixture before use.",
+  "status": "A.113 RC6 local/Library candidate: storage and integral/map backup regressions corrected, A108 recovered, backup core regression suite integrated into development CI. No app upload, main edit or publication.",
+  "next": "Browser test RC6 in actual Chromium using disposable local data: real IndexedDB export/import, migration and rollback across versions, map picker, filters and world-source; validate official source collector and unit/building config PT/BR; complete true main ID comparison and stable release gate; explicit owner approval only after physical tests. Do not publish RC.",
   "releaseApprovalRequired": true,
   "initialValidationRun": 51700639207,
   "audit": {
     "A107": "21/21 inline scripts",
-    "A108": "not recovered",
+    "A108": "Recovered original Tampermonkey; 22/22 inline scripts, 457 IDs all retained by RC6; dynamic functionality not certified",
     "A109": "22/22",
     "A110": "22/22",
     "A111": "21/22",
@@ -66,5 +66,29 @@
     "manualWorkflowActiveOnMain": false,
     "remoteRollbackTested": false,
     "requiresFunctionalEvidence": true
+  },
+  "historicalA108": {
+    "libraryId": "libfile_fde3_f-977ee45c2cc88191b7619dbc11c60639_f90e889b653c8191a9c5de65336216d2",
+    "htmlSha256": "35475ea53919016898557228cba4ed390f8b27cd8e60e36d3dc2538311e554bb",
+    "tampermonkeySha256": "bfca296af00ab90961bf3330bc5fb5778409ebbad3c179301151b407f329c495",
+    "inlineScripts": 22,
+    "staticIds": 457,
+    "missingInRC6": 0
+  },
+  "rc6": {
+    "htmlSha256": "99fe3d3209dfc46e2b44fabfccca0b4c8944222eca8d7504ffb78077e875085a",
+    "tampermonkeySha256": "be116122582bf862bd389e2f342b19f24a6b92eeb8de3deb99f6c18c6111670d",
+    "htmlLibraryId": "libfile_fde3_f-a3ce04e8956c8191aef4f6868b4f10ec_f90e889b653c8191a9c5de65336216d2",
+    "txtLibraryId": "libfile_fde3_f-ca3eae863554819189fc2dd8fdd8a8ba_f90e889b653c8191a9c5de65336216d2",
+    "auditLibraryId": "libfile_fde3_f-cb8d91474dec8191a146b467222065fe_f90e889b653c8191a9c5de65336216d2",
+    "syntax": 25,
+    "backupCoreVM": 23,
+    "truthAndIsolation": 32,
+    "cacheConditions": 5,
+    "selectionResolution": 1,
+    "arithmetic": 10,
+    "regressionTest": "tests/backup-regression.js",
+    "browserValidated": false,
+    "actualMainIDComparison": false
   }
 }
