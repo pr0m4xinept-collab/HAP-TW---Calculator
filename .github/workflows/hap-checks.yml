@@ -61,6 +61,13 @@ jobs:
       - name: Validate exact territorial ranking and village selection
         run: node tests/map-performance-regression.js index.html --legacy-ok
 
+      - name: Validate operation and clock regressions
+        run: node tests/operation-regression.js index.html --legacy-ok
+      - name: Check historical static ID contract
+        run: python3 tests/candidate-contract.py tests/candidate-contract.json
+      - name: Restore actual published A107 in disposable local repository
+        run: python3 tests/rollback-roundtrip.py
+
   browser-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -86,3 +93,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify public market catalogs, maps and world configuration (no publication)
         run: python3 tests/live-source-check.py
+
+  unit-building-audit:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-unit-building]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read official unit and building XML (no publication)
+        run: python3 tests/live-unit-building-check.py
