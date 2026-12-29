@@ -1,9 +1,3 @@
-# TW HAP Tactical Suite A.113 RC11 — Preview ONLY
+# RC11 FIX1 — isolated test candidate
 
-This isolated branch contains the **exact RC11 candidate**, exclusively for testing. It is not the public production site and must never be merged into main directly. A.107 remains on main. The source SHA-256 is `ab9d80cde293528a6e2919f68cdd7e813e858cc38b2fd5b163c6a7e7afcdfebe`.
-
-The preview workflow has read-only permissions, exercises actual RC11 in a disposable browser with synthetic fixture data, and does not deploy Pages or alter production. If it passes it provides an HTML artifact for test use. Live server compatibility and manual validation still required.
-
-To test the HTML, download the file, open using a separate browser profile or private window, and do not import a live production backup without first exporting a copy. Sites under the same GitHub Pages hostname can share origin storage, even under different paths. Never replace the production Pages source; create a dedicated preview repository if a separate hosted URL is needed.
-
-Source: development/hap-cds checkpoint e91a6fb5c9b5f90b44790e8c3893735a83f6f823. No promotion or merge without explicit approval and functional evidence.
+The exact RC11 remains in preview/A113-RC11. This separate, non-production branch fixes a confirmed startup/reload JavaScript error: the Growth module's warehouse table attempted to insert after a missing `h2 + p` node. It uses a robust existing heading fallback and preserves all other application code. Title identifies FIX1. The test verifies actual warehouse visibility and all 30 rows, then exercises map, backup and reload. No deployment, no merge to main, no real game actions. SHA-256: 2a1b8b29ba767609b0c6ee4a751dcbfab5334c8489029637ad8cb5e8617aefc8.

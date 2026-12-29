@@ -25,6 +25,14 @@ def run(path, executable):
             assert 'HAP' in page.title() or 'TW' in page.title(), page.title()
             assert page.locator('#speed').count()==1
             print('PASS application loads / calculator controls present')
+            if 'RC11 FIX1' in page.title():
+                page.locator('[data-tab="growth"]').first.click()
+                page.locator('#hap108Warehouse').wait_for(state='visible',timeout=15000)
+                page.locator('#hap108Warehouse summary').click()
+                assert page.locator('#hap108Warehouse tbody tr').count()==30
+                assert '400' in page.locator('#hap108Warehouse tbody tr').last.inner_text()
+                print('PASS warehouse table is visible and contains all 30 levels')
+                page.locator('[data-tab="build"]').first.click()
             # Full browser check applies when the new candidate is actually in index.html.
             if 'function rc8NearestIndex(' not in source:
                 print('LEGACY: RC8 map and backup smoke checks not applicable to this published application')

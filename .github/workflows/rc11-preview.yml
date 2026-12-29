@@ -1,7 +1,7 @@
-name: RC11 isolated preview validation
+name: RC11 FIX1 isolated preview validation
 on:
   push:
-    branches: ['preview/A113-RC11']
+    branches: ['preview/A113-RC11-FIX1']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
           path: cds
           persist-credentials: false
       - name: Confirm exact RC11 bytes
-        run: echo 'ab9d80cde293528a6e2919f68cdd7e813e858cc38b2fd5b163c6a7e7afcdfebe  candidate/index.html' | sha256sum --check
+        run: echo '2a1b8b29ba767609b0c6ee4a751dcbfab5334c8489029637ad8cb5e8617aefc8  candidate/index.html' | sha256sum --check
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -44,6 +44,6 @@ jobs:
       - name: Save approved test artifact (not a deployment)
         uses: actions/upload-artifact@v4
         with:
-          name: HAP-RC11-preview-only
+          name: HAP-RC11-FIX1-preview-only
           path: candidate/index.html
           retention-days: 30
