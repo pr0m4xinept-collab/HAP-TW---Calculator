@@ -108,3 +108,15 @@ jobs:
         run: python3 tests/live-unit-building-check.py
       - name: Verify unit-speed interpretation and public field coverage
         run: python3 tests/live-world-field-audit.py
+
+  construction-map-audit:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[verify-construction-map]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and compare existing mirror, without publishing
+        run: |
+          git fetch --no-tags origin refs/heads/worlddata:refs/remotes/origin/worlddata
+          git worktree add --detach "$RUNNER_TEMP/hap-mirror-compare" refs/remotes/origin/worlddata
+          python3 tests/live-construction-map-audit.py "$RUNNER_TEMP/hap-mirror-compare"
