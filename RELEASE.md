@@ -25,3 +25,7 @@ O utilizador não precisa de substituir `index.html` manualmente. A ferramenta d
 - tampermonkey
 
 O ficheiro é uma declaração de testes, não uma prova automática da sua veracidade: o proprietário e o revisor devem conferir a evidência. CI não substitui testes reais. Não incluir credenciais, dados de conta ou backups de utilizador. A infraestrutura pode evoluir numa branch sem alteração do index publicado. Não existe deployment automático novo neste ramo.
+
+## Restauro manual ou assistido
+
+Consultar [BACKUPS.md](BACKUPS.md). As branches de backup passam a identificar a versão que está a ser guardada. A ferramenta `tools/hap-rollback.py` verifica a cópia ancestral da main, rejeita dados alterados e gera uma proposta de restauro imutável. O workflow `HAP — Restaurar versão anterior` foi preparado para utilização pelo proprietário em Actions após integração aprovada na main. Nunca faz merge; cria primeiro backup da versão atual. O restauro de dados locais continua a exigir exportação e teste de migração. Não utilizar o seletor de branches de GitHub Pages como atalho de publicação.
