@@ -45,3 +45,6 @@ jobs:
               python3 tools/hap-release.py verify
             fi
           fi
+
+      - name: Validate backup and storage regression checks
+        run: node tests/backup-regression.js index.html --legacy-ok
