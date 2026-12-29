@@ -4,8 +4,8 @@
   "publishedIndexBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
   "backupBranch": "backup/pre-hap-cds-20261225",
   "developmentBranch": "development/hap-cds",
-  "status": "A.113 RC7 Data Integrity candidate saved to Library, collector and read-only mirror audit integrated on development only. Latest proven published app A.107 unchanged. No RC publication.",
-  "next": "Browser test RC7 on Chromium/Opera GX with disposable IndexedDB and migration data; actual A107–A112 functionality and map filtering, load profiling; live isolated collector test official PT and additional verified BR worlds, world config and clock calibration; branch protection and rollback PR trial; no release without owner approval and functional evidence.",
+  "status": "A.113 RC8 exact map performance and selection integrity local/Library candidate; direct official source audit passed, browser startup of A107 validated and RC8 browser suite staged. No main index change or publication.",
+  "next": "Validate RC8 complete in isolated browser candidate (real IndexedDB, map picker, backups, migration A107-A112); verify official unit/building data and clock for Snipe/Backtime, measure actual canvas FPS, regularize stale public mirror after approved release; protect main with mandatory checks and test rollback PR in disposable branch. No release without physical tests and explicit approval.",
   "releaseApprovalRequired": true,
   "initialValidationRun": 51700639207,
   "audit": {
@@ -134,5 +134,81 @@
     "independentOfficialServerComparison": false,
     "collectorActiveOnMain": false,
     "mainCommitAtAudit": "53068fb12c9c5543c4185ab507b8855f3c2e7f6b"
+  },
+  "rc8": {
+    "htmlSha256": "c58d02367ac0fa1d868b6fc5e30e952d977ebb5cd82dd3331c0732bda42eca06",
+    "tampermonkeySha256": "4f3baec5657a49501ec4d4a9bf1de91d76a287705381d61bc665c76934595ee6",
+    "htmlLibraryId": "libfile_fde3_f-ae13fd7a8d908191814099eebd994f72_f90e889b653c8191a9c5de65336216d2",
+    "txtLibraryId": "libfile_fde3_f-03f9e1edf96481918aa5edb3eb5582b2_f90e889b653c8191a9c5de65336216d2",
+    "libraryVersion": 0,
+    "auditLibraryId": "libfile_fde3_f-41d52a1f64648191a931e4c35cbd4a93_f90e889b653c8191a9c5de65336216d2",
+    "testPackageLibraryId": "libfile_fde3_f-b0b885b990c88191956b21391416be16_f90e889b653c8191a9c5de65336216d2",
+    "syntax": 25,
+    "backupCoreVM": 25,
+    "truthAndIsolation": 32,
+    "worldIntegrityVM": 20,
+    "cacheConditions": 5,
+    "selectionResolution": 1,
+    "arithmetic": 10,
+    "collectorTests": 16,
+    "mapPerformanceAndFunctional": 20,
+    "staticIDsPreserved": 457,
+    "benchmarkSynthetic": {
+      "villages": 65508,
+      "references": 5000,
+      "checksum": 4252616,
+      "lastIndexConstructionMs": 191,
+      "lastIndexedSearchMs": 215,
+      "lastBruteMs": 999,
+      "observedSpeedupRange": [
+        2.46,
+        7.29
+      ]
+    },
+    "browserValidated": false,
+    "actualMainIDComparison": false,
+    "legacyBrowserStartupValidated": true,
+    "legacyAndStaticRun": 52553476752,
+    "liveSourceRun": 52553870196,
+    "liveSourceJob": 162603001235,
+    "allThreeJobsPassed": true,
+    "liveOfficialAuditUTC": "2026-12-29T15:35:26Z",
+    "marketCatalogs": {
+      "PT": 11,
+      "BR": 14
+    },
+    "officialData": {
+      "PT119": {
+        "villages": 65656,
+        "players": 5879,
+        "tribes": 147,
+        "unknownOwners": 4,
+        "unknownTribes": 0,
+        "speed": 1.5,
+        "unitSpeed": 0.6,
+        "archers": "0",
+        "knight": "3",
+        "oldestCoreHours": 0.72
+      },
+      "PTc1": {
+        "villages": 11836,
+        "players": 1382,
+        "tribes": 59,
+        "unknownOwners": 0,
+        "unknownTribes": 0,
+        "speed": 5,
+        "unitSpeed": 0.5,
+        "archers": "0",
+        "knight": "0",
+        "oldestCoreHours": 0.71
+      }
+    },
+    "publicMirrorAgeAtAuditHours": {
+      "PT119": 6.69,
+      "PTc1": 6.68
+    },
+    "collectorActiveOnMain": false,
+    "mainCommitAtAudit": "53068fb12c9c5543c4185ab507b8855f3c2e7f6b",
+    "liveOfficialAuditProcedure": "tests/live-source-check.py (explicit commit marker only; no publication)"
   }
 }
