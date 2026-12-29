@@ -100,6 +100,8 @@ def prepare(root,html_path,script_path):
     (root/MANIFEST.parent).mkdir(exist_ok=True)
     for path,data in [(INDEX,html),(SCRIPT,script),(MANIFEST,(json.dumps(manifest,indent=2)+'\n').encode())]:
         temp=root/path.with_suffix(path.suffix+'.hap-tmp'); temp.write_bytes(data); temp.replace(root/path)
+    (root/'release/rollback.json').unlink(missing_ok=True)
+    (root/'release/rollback-evidence.json').unlink(missing_ok=True)
     print(json.dumps(manifest,indent=2)); print('Prepared locally; no push, merge or deployment. Review git diff and test the candidate.')
 
 def verify(root,promotion=False):
@@ -119,15 +121,16 @@ def submit(root):
     if git(root,'remote','get-url','origin') not in expected: raise ValueError('Unexpected origin; no push')
     subprocess.run(['git','-C',str(root),'fetch','origin','main:refs/remotes/origin/main'],check=True)
     verify(root,True)
-    allowed={str(INDEX),str(SCRIPT),str(MANIFEST),'release/functional-evidence.json'}
+    allowed={str(INDEX),str(SCRIPT),str(MANIFEST),'release/functional-evidence.json','release/rollback.json','release/rollback-evidence.json'}
     changes=git(root,'status','--porcelain','--untracked-files=all').splitlines()
-    if any(line[3:] not in allowed or line[:2] not in (' M','??','M ','A ','AM','MM') for line in changes):
+    if any(line[3:] not in allowed or line[:2] not in (' M','??','M ','A ','AM','MM',' D','D ') for line in changes):
         raise ValueError('Unrelated or unsafe working tree changes; no commit/push')
     if changes:
-        subprocess.run(['git','-C',str(root),'add','--',*sorted(allowed)],check=True)
+        subprocess.run(['git','-C',str(root),'add','-A','--',*sorted({line[3:] for line in changes})],check=True)
         subprocess.run(['git','-C',str(root),'commit','-m','HAP: prepare validated release artifacts'],check=True)
     manifest=json.loads((root/MANIFEST).read_text())
-    backup='refs/heads/backup/pre-hap-A'+str(manifest['version'])+'-'+manifest['base_commit'][:12]
+    old_version=inspect(git_bytes(root,'show',manifest['base_commit']+':index.html').decode('utf-8'))[0]
+    backup='refs/heads/backup/A'+str(old_version)+'-before-A'+str(manifest['version'])+'-'+manifest['base_commit'][:12]
     existing=git(root,'ls-remote','--heads','origin',backup).split()
     if existing and existing!=[manifest['base_commit'],backup]: raise ValueError('Backup ref already points elsewhere; no overwrite')
     if not existing: subprocess.run(['git','-C',str(root),'push','origin',manifest['base_commit']+':'+backup],check=True)
