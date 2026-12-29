@@ -1,0 +1,49 @@
+name: RC11 isolated preview validation
+on:
+  push:
+    branches: ['preview/A113-RC11']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e91a6fb5c9b5f90b44790e8c3893735a83f6f823
+          path: cds
+          persist-credentials: false
+      - name: Confirm exact RC11 bytes
+        run: echo 'ab9d80cde293528a6e2919f68cdd7e813e858cc38b2fd5b163c6a7e7afcdfebe  candidate/index.html' | sha256sum --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run existing candidate regression tests
+        run: |
+          cd cds
+          node tests/construction-map-regression.js ../candidate/index.html
+          node tests/world-sync-regression.js ../candidate/index.html
+          node tests/backup-regression.js ../candidate/index.html
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare disposable browser
+        run: |
+          python -m pip install playwright==1.51.0
+          if ! command -v google-chrome && ! command -v chromium; then
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Run actual RC11 browser test, no live game actions
+        run: python cds/tests/browser-smoke.py candidate/index.html
+      - name: Save approved test artifact (not a deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: HAP-RC11-preview-only
+          path: candidate/index.html
+          retention-days: 30
