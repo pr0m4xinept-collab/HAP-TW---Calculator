@@ -18,7 +18,7 @@ def run(path, executable):
         browser=pw.chromium.launch(executable_path=executable,headless=True,args=['--disable-dev-shm-usage','--no-sandbox'])
         context=browser.new_context(viewport={'width':1366,'height':900},accept_downloads=True)
         context.route('**/*',lambda r: r.continue_() if r.request.url.startswith(origin+'/') or r.request.url.startswith(('blob:','data:','about:')) else r.abort())
-        page=context.new_page();page.on('pageerror',lambda err:errors.append(str(err)));page.on('dialog',lambda dialog:dialog.accept())
+        page=context.new_page();page.on('pageerror',lambda err:errors.append(getattr(err,'stack',None) or str(err)));page.on('dialog',lambda dialog:dialog.accept())
         try:
             page.goto(url,wait_until='domcontentloaded',timeout=60000)
             page.wait_for_selector('#bcalc',state='attached',timeout=30000)
