@@ -20,6 +20,15 @@ jobs:
       - run: python3 tools/hap-release.py selftest
       - run: python3 tools/hap-rollback.py selftest
       - run: git fetch origin main:refs/remotes/origin/main
+      - name: Validate worlddata collector
+        run: python3 tests/worlddata-regression.py
+      - name: Audit existing public worlddata (read-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/worlddata:refs/remotes/origin/worlddata
+          git worktree add --detach "$RUNNER_TEMP/hap-worlddata-audit" refs/remotes/origin/worlddata
+          python3 scripts/sync_worlddata.py "$RUNNER_TEMP/hap-worlddata-audit" --audit-only
       - name: Validate application and promotion gate
         shell: bash
         env:
