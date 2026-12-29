@@ -5,7 +5,7 @@
   "backupBranch": "backup/pre-hap-cds-20261225",
   "developmentBranch": "development/hap-cds",
   "status": "A.113 RC11 private candidate; official construction/map comparison, world-specific cost/population coefficients, construction base time and incomplete map relation filter implemented. 341 documented levels, 19 prerequisites and 2,628 numeric official coefficient comparisons matched. 35 local model/map checks passed; inherited checks passed. No main changes or release.",
-  "next": "P0: validate exact RC11 in real Chromium and Tampermonkey, migration A107–A112, IndexedDB backup/restore, CORS, actual duration/capacity/production and gameplay rules; no publication without exact evidence and user approval.",
+  "next": "Use FIX1 for isolated HTML test only; prepare equivalent Tampermonkey after validation. Create separate test repository and enable Pages without touching main production settings; use isolated browser profile for storage. Complete manual validation on real PT/BR worlds, historical migration, capacity/production/duration audits, approval gates before production.",
   "releaseApprovalRequired": true,
   "initialValidationRun": 51700639207,
   "audit": {
@@ -504,5 +504,35 @@
     "productionRefreshActivated": false,
     "candidatePublished": false,
     "releaseApprovalRequired": true
+  },
+  "preview": {
+    "status": "RC11 original public repository preview branch (not Pages) with exact preserved bytes; browser smoke detected missing Growth warehouse table, FIX1 separate preview branch corrected DOM insertion and passed all isolated browser checks. No production deployment. Separate preview repository and Pages activation still pending, manual real game validation pending.",
+    "original": {
+      "branch": "preview/A113-RC11",
+      "commit": "f7c82091482065f1259f41ede52ee49355d1fe1e",
+      "htmlSha256": "ab9d80cde293528a6e2919f68cdd7e813e858cc38b2fd5b163c6a7e7afcdfebe",
+      "blobSha": "16bf044a110146e0fd7690bf41d64ff200bae977",
+      "failedRuns": [
+        52595911809,
+        52596420901,
+        52596604870
+      ],
+      "diagnosis": "A.110 warehouse reference at line 2432 attempted .after() on missing h2 + p; first run also used a stale test selector for intentionally collapsed map profile"
+    },
+    "fix1": {
+      "branch": "preview/A113-RC11-FIX1",
+      "commit": "eca44e5baf696585cd72b2ecbaefab669e6ca974",
+      "htmlSha256": "2a1b8b29ba767609b0c6ee4a751dcbfab5334c8489029637ad8cb5e8617aefc8",
+      "blobSha": "916cb39f71312babc690ea0379e964c2243fa20d",
+      "workflowRun": 52597098857,
+      "browserJob": 162753152228,
+      "artifactId": 18175738504,
+      "isolatedBrowserValidated": true,
+      "realGameManualValidated": false,
+      "notes": "Fixed DOM insertion anchor with fallback to existing growth heading or section start, browser test asserts visible table and 30 levels. No Tampermonkey FIX1 created yet; HTML only."
+    },
+    "productionMainBlob": "851c3f83eb22f7bc31585260d86ee541489f667e",
+    "pagesDeployment": false,
+    "proposedPreviewRepo": "HAP-TW-Preview"
   }
 }
