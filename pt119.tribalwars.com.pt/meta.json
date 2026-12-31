@@ -1,40 +1,40 @@
 {
-  "collectedAtMs": 1798666010959,
+  "collectedAtMs": 1798685048244,
   "files": {
     "ally": {
-      "bytes": 5969,
-      "sha256": "c1a3fb284eb28296bdc357306c0542a055a7ada569472d5c92fc449088ff3387",
-      "sourceModifiedMs": 1798663914000
+      "bytes": 5959,
+      "sha256": "5b6be855eb3e98dbff73d9161994d1bafd4832751f024d835cedf3257a43b9c1",
+      "sourceModifiedMs": 1798683644000
     },
     "conquer": {
-      "bytes": 194909,
-      "sha256": "a2ecc4776ed9cf1df715e5e6ca9ee7361e7a77c60760bb7649d40d15e57a291a",
-      "sourceModifiedMs": 1798665645000
+      "bytes": 197747,
+      "sha256": "bcc63342c153914eebdab9c90e52754da05c6e1b5a0669bb6f6636782d04e07e",
+      "sourceModifiedMs": 1798681914000
     },
     "kill_att": {
-      "bytes": 21682,
-      "sha256": "349c4e5641eb7521b6cfc9ee4dada9ebcf7c6b0f6ad339b4904cd27258e7087b",
-      "sourceModifiedMs": 1798663914000
+      "bytes": 21802,
+      "sha256": "367fef63d7e5d3a0bb2bc7b8b9357d7742c88b3f38ae2bd4812957da8c6e49ba",
+      "sourceModifiedMs": 1798683644000
     },
     "kill_def": {
-      "bytes": 43486,
-      "sha256": "dd12161781fe6606f32ce1d2d3639d0968b962046f4432194446cfd6cc9739ff",
-      "sourceModifiedMs": 1798665645000
+      "bytes": 43515,
+      "sha256": "e5d3e3f428e39f32aa530cb97038c6be043388a25d8639b8261b12ae5b4beda8",
+      "sourceModifiedMs": 1798681914000
     },
     "kill_sup": {
-      "bytes": 6747,
-      "sha256": "717b3c244fa98cc75bffd2352b268dc8576e46dc13d42dd4f07afa47c33e797d",
-      "sourceModifiedMs": 1798663914000
+      "bytes": 6738,
+      "sha256": "c5a34289e8453424f00c537290ff02b1b51205d7bf63fa31401ced0191e8a8ab",
+      "sourceModifiedMs": 1798683644000
     },
     "player": {
-      "bytes": 204155,
-      "sha256": "266f21dbd58bf5727a8e8d93ec0a26b517919ead564671fa5a6c43a8bbab9049",
-      "sourceModifiedMs": 1798665644000
+      "bytes": 203296,
+      "sha256": "ac3cf5523bee3f698476f2f421240137717dbda311e684f8764a22c4e0cc21ad",
+      "sourceModifiedMs": 1798683644000
     },
     "village": {
-      "bytes": 2795687,
-      "sha256": "4b378d9f306601124427e02ba71ad8b0d3a1e817dae011b511a33f8d1637d2a0",
-      "sourceModifiedMs": 1798663914000
+      "bytes": 2810457,
+      "sha256": "146756d7ff6068768c5b8a4383197b42fa78b814bf827cbeb923307073aec1e1",
+      "sourceModifiedMs": 1798681914000
     }
   },
   "optionalMissing": [],
