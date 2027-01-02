@@ -2591,6 +2591,13 @@ pref('readonly').then(async f=>{if(f&&await f.queryPermission({mode:'readwrite'}
   if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(panel,anchor);
   else nav.parentNode?.insertBefore(panel,nav.nextSibling);
 
+  /* Compatibility anchor used by the MVR shell's Aparência link. */
+  const hashAlias=document.createElement('span');
+  hashAlias.id='hap-appearance';
+  hashAlias.setAttribute('aria-hidden','true');
+  hashAlias.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;pointer-events:none';
+  panel.parentNode?.insertBefore(hashAlias,panel);
+
   const select=panel.querySelector('#hapRecoveryTheme');
   const motion=panel.querySelector('#hapRecoveryMotion');
   const themeMap={
@@ -2626,6 +2633,7 @@ pref('readonly').then(async f=>{if(f&&await f.queryPermission({mode:'readwrite'}
   appearance.addEventListener('click',()=>{panel.hidden=!panel.hidden;if(!panel.hidden)select.focus()});
   select.addEventListener('change',applyTheme);
   motion.addEventListener('change',applyTheme);
+  if(location.hash==='#hap-appearance'){panel.hidden=false;panel.scrollIntoView({block:'start'});}
   applyTheme();
 })();
 </script></body></html>
